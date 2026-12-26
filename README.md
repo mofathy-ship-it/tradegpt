@@ -2,7 +2,7 @@
 
 صفحة عربية ثابتة (HTML و CSS و JavaScript) مع نموذج تسجيل يحفظ البيانات في Google Sheets عن طريق Google Apps Script.
 
-**الحالة الآن:** الموقع منشور على <https://mofathy-ship-it.github.io/tradegpt/> ومربوط بملف `TradeGPT Leads`. الخطوات التالية للرجوع إليها عند إعادة الإعداد.
+**الحالة الآن:** الموقع منشور على <https://tradegpt-gulf.pages.dev/> ومربوط بملف `TradeGPT Leads`. الخطوات التالية للرجوع إليها عند إعادة الإعداد.
 
 ## محتويات المشروع
 
@@ -24,7 +24,7 @@
 3. احذف الكود الموجود، والصق محتوى `google-apps-script/Code.gs` كاملاً، ثم احفظ.
 4. اختر الدالة `setup` من شريط الأدوات واضغط **Run**.
 5. وافق على الصلاحيات. قد تظهر رسالة "Google hasn't verified this app" لأن الكود خاص بك: اختر **Advanced** ثم **Go to project**.
-6. ارجع إلى الملف وتأكد من ظهور ورقة `Leads` وفيها 12 عموداً.
+6. ارجع إلى الملف وتأكد من ظهور ورقة `Leads` وفيها 10 أعمدة.
 7. اضغط **Deploy ← New deployment**، واختر النوع **Web app**:
    - **Execute as:** Me
    - **Who has access:** Anyone
@@ -35,9 +35,9 @@
 
 ### الأعمدة
 
-`Timestamp` · `First Name` · `Last Name` · `Country Code` · `Phone` · `Full Phone` · `Email` · `Investment Range` · `Lead Source` · `Page URL` · `Submission ID` · `AI Trading Interest`
+`Timestamp` · `First Name` · `Last Name` · `Phone` · `Email` · `Investment Range` · `Lead Source` · `Page URL` · `Submission ID` · `AI Trading Interest`
 
-- لا تغيّر ترتيب الأعمدة. تقدر تضيف أعمدتك بعد العمود الثاني عشر.
+- لا تغيّر ترتيب الأعمدة. تقدر تضيف أعمدتك بعد العمود العاشر.
 - الخادم يرفض أي طلب بدون موافقة على التواصل، فكل صف محفوظ يعني أن صاحبه وافق.
 - التوقيت مضبوط على دبي (UTC+4)، والكويت وقطر متأخرتان ساعة.
 
@@ -73,7 +73,7 @@ ENDPOINT: "https://script.google.com/macros/s/XXXX/exec",
 |---|---|
 | First Name | First name |
 | Last Name | Last name |
-| Full Phone | Phone / WhatsApp |
+| Phone (الرقم كامل مع مفتاح الدولة) | Phone / WhatsApp |
 | Email | Email، ومفتاح منع التكرار |
 | Investment Range | حقل مخصص، قائمة من 3 خيارات |
 | AI Trading Interest | حقل مخصص، قائمة من خيارين |
@@ -108,7 +108,7 @@ ENDPOINT: "https://script.google.com/macros/s/XXXX/exec",
 - [x] رسائل الخطأ لكل الحقول، ورفض الهاتف والبريد غير الصحيحين
 - [x] ثلاث ضغطات متتالية تعطي طلباً واحداً وصفاً واحداً
 - [x] انقطاع الشبكة: تظهر رسالة، وتبقى البيانات، وإعادة المحاولة لا تكرر الصف
-- [x] الأعمدة الـ 12 وترتيبها، ورفض البيانات الناقصة والرسائل الآلية والمعادلات
+- [x] الأعمدة الـ 10 وترتيبها، ورفض البيانات الناقصة والرسائل الآلية والمعادلات
 
 لإعادة اختبارات الكود الخلفي: `node --test tests/backend.test.js`
 
@@ -116,7 +116,7 @@ ENDPOINT: "https://script.google.com/macros/s/XXXX/exec",
 
 - [ ] رابط `/exec` يعرض `"ok":true` في نافذة خاصة
 - [ ] تسجيل من الجوال لكل دولة يظهر في ورقة `Leads` خلال ثوانٍ
-- [ ] عمود `Full Phone` يبدأ بـ `+`
+- [ ] عمود `Phone` يبدأ بـ `+`
 - [ ] إعادة التسجيل بنفس الهاتف والبريد تعرض "أنت مسجل معنا من قبل"
 - [ ] الصفحة تعمل على Safari في iPhone و Chrome في Android
 - [ ] صورة المشاركة تظهر عند إرسال الرابط في واتساب
