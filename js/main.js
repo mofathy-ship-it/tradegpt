@@ -20,6 +20,8 @@
   var NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M}\s'’.\-]{0,49}$/u;
   var EMAIL_RE = /^[a-z0-9][a-z0-9._%+\-]*@[a-z0-9](?:[a-z0-9\-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9\-]*[a-z0-9])?)*\.[a-z]{2,}$/i;
 
+  var RADIOS = ["aiInterest", "investmentRange"];
+
   function newId() {
     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
     var b = crypto.getRandomValues(new Uint8Array(16));
@@ -55,6 +57,7 @@
       countryCode: code,
       phone: localPhone(f.phone.value, code),
       email: f.email.value.trim().toLowerCase(),
+      aiInterest: f.aiInterest.value,
       investmentRange: f.investmentRange.value,
       consent: f.consent.checked
     };
@@ -65,17 +68,18 @@
     lastName: function (d) { return !d.lastName ? "اكتب اسم العائلة." : NAME_RE.test(d.lastName) ? "" : "اكتب الاسم بالحروف فقط."; },
     phone: function (d) { var r = PHONE_RULES[d.countryCode]; return !d.phone ? "اكتب رقم هاتفك." : r.re.test(d.phone) ? "" : r.hint; },
     email: function (d) { return !d.email ? "اكتب بريدك الإلكتروني." : EMAIL_RE.test(d.email) && d.email.indexOf("..") < 0 ? "" : "تأكد من البريد، مثال: name@example.com"; },
+    aiInterest: function (d) { return d.aiInterest ? "" : "اختر إجابة."; },
     investmentRange: function (d) { return d.investmentRange ? "" : "اختر المبلغ المتوقع."; },
     consent: function (d) { return d.consent ? "" : "نحتاج موافقتك حتى نقدر نتواصل معك."; }
   };
 
-  function control(name) { return name === "investmentRange" ? form.querySelector("[name=investmentRange]") : form.elements[name]; }
+  function control(name) { return RADIOS.indexOf(name) >= 0 ? form.querySelector("[name=" + name + "]") : form.elements[name]; }
 
   function showError(name, msg) {
     var err = document.getElementById(name + "-err");
     err.textContent = msg;
     err.closest(".field").classList.toggle("invalid", !!msg);
-    var els = name === "investmentRange" ? form.querySelectorAll("[name=investmentRange]") : [form.elements[name]];
+    var els = RADIOS.indexOf(name) >= 0 ? form.querySelectorAll("[name=" + name + "]") : [form.elements[name]];
     els.forEach(function (el) { if (msg) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid"); });
   }
 
