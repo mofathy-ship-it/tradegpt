@@ -1,18 +1,18 @@
 // التشغيل: node --test tests/backend.test.js
 const test = require('node:test'), assert = require('node:assert'), { randomUUID } = require('crypto');
 const load = require('./gas-mock');
-const lead = o => ({ firstName: 'سالم', lastName: 'Al-Kuwari', countryCode: '+974', phone: '33123456', email: 'salem@example.com', investmentRange: '1000-5000', consent: true, website: '', elapsedMs: 9000, submissionId: randomUUID(), leadSource: 'TradeGPT Landing Page', pageUrl: 'https://x.github.io/tradegpt/', ...o });
+const lead = o => ({ firstName: 'سالم', lastName: 'Al-Kuwari', countryCode: '+974', phone: '33123456', email: 'salem@example.com', aiInterest: 'yes', investmentRange: '1000-5000', consent: true, website: '', elapsedMs: 9000, submissionId: randomUUID(), leadSource: 'TradeGPT Landing Page', pageUrl: 'https://x.github.io/tradegpt/', ...o });
 const fresh = () => { const g = load(); g.ctx.setup(); return g; };
 
 test('setup creates the exact headers once', () => {
   const g = fresh(); g.ctx.setup();
   assert.equal(g.rows.length, 1);
-  assert.deepEqual([...g.rows[0]], ['Timestamp', 'First Name', 'Last Name', 'Country Code', 'Phone', 'Full Phone', 'Email', 'Investment Range', 'Lead Source', 'Page URL', 'Submission ID']);
+  assert.deepEqual([...g.rows[0]], ['Timestamp', 'First Name', 'Last Name', 'Country Code', 'Phone', 'Full Phone', 'Email', 'Investment Range', 'Lead Source', 'Page URL', 'Submission ID', 'AI Trading Interest']);
 });
 test('valid lead is saved in the right columns as text', () => {
   const g = fresh(), l = lead(); assert.equal(g.post(l).ok, true);
   const r = g.rows[1];
-  assert.equal(r.length, 11); assert.deepEqual([...r.slice(1)], ['سالم', 'Al-Kuwari', '+974', '33123456', '+97433123456', 'salem@example.com', '$1,000 – $5,000', 'TradeGPT Landing Page', 'https://x.github.io/tradegpt/', l.submissionId]);
+  assert.equal(r.length, 12); assert.deepEqual([...r.slice(1)], ['سالم', 'Al-Kuwari', '+974', '33123456', '+97433123456', 'salem@example.com', '$1,000 – $5,000', 'TradeGPT Landing Page', 'https://x.github.io/tradegpt/', l.submissionId, 'نعم، مهتم']);
   assert.equal(g.formats['2:6'], '@');
 });
 test('all three countries accept valid mobiles', () => {
@@ -22,7 +22,7 @@ test('all three countries accept valid mobiles', () => {
 });
 test('invalid fields are refused and nothing is saved', () => {
   const g = fresh();
-  const bad = [['firstName', { firstName: '' }], ['firstName', { firstName: '=HYPERLINK("x")' }], ['lastName', { lastName: '123' }], ['phone', { phone: '123' }], ['phone', { countryCode: '+966' }], ['phone', { countryCode: 'constructor' }], ['email', { email: 'a@b' }], ['email', { email: '=cmd@x.com' }], ['email', { email: 'a..b@x.com' }], ['investmentRange', { investmentRange: '999' }], ['investmentRange', { investmentRange: 'toString' }], ['consent', { consent: false }], ['consent', { consent: 'true' }], ['submissionId', { submissionId: 'x' }]];
+  const bad = [['firstName', { firstName: '' }], ['firstName', { firstName: '=HYPERLINK("x")' }], ['lastName', { lastName: '123' }], ['phone', { phone: '123' }], ['phone', { countryCode: '+966' }], ['phone', { countryCode: 'constructor' }], ['email', { email: 'a@b' }], ['email', { email: '=cmd@x.com' }], ['email', { email: 'a..b@x.com' }], ['aiInterest', { aiInterest: '' }], ['aiInterest', { aiInterest: 'toString' }], ['investmentRange', { investmentRange: '999' }], ['investmentRange', { investmentRange: 'toString' }], ['consent', { consent: false }], ['consent', { consent: 'true' }], ['submissionId', { submissionId: 'x' }]];
   for (const [f, o] of bad) assert.deepEqual(g.post(lead(o)), { ok: false, code: 'VALIDATION', field: f });
   assert.equal(g.rows.length, 1);
 });
