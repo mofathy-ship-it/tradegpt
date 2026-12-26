@@ -81,8 +81,6 @@ input:not([type=radio]):not([type=checkbox]):focus,select:focus{border-color:var
 .panel .btn{width:100%;margin-top:4px}
 .btn[disabled]{background:var(--navy2);color:var(--white);cursor:progress}
 .status{margin-top:14px;padding:14px 16px;border:2px solid var(--navy);border-radius:10px;background:rgb(0 212 255 / .13);color:var(--navy);font-weight:600}
-.risk{margin-top:16px;font-size:.95rem;color:var(--muted)}
-.risk strong{color:var(--navy)}
 .done{display:flex;flex-direction:column;justify-content:center;min-height:420px;padding:clamp(28px,5vw,56px);border-radius:20px;background:var(--navy);color:var(--white);outline:0}
 .done svg{width:72px;fill:var(--green);stroke:var(--navy);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:22px}
 .done svg circle{stroke:none}
@@ -90,8 +88,6 @@ input:not([type=radio]):not([type=checkbox]):focus,select:focus{border-color:var
 
 footer{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:26px var(--pad);color:rgb(255 255 255 / .82);font-size:.95rem}
 footer>p{flex:none}
-summary{cursor:pointer;padding:4px 0;width:fit-content}
-details p{max-width:68ch}
 
 @media (max-width:900px){
   .hero{min-height:0;padding:0}
