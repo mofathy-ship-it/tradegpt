@@ -24,7 +24,7 @@
 3. احذف الكود الموجود، والصق محتوى `google-apps-script/Code.gs` كاملاً، ثم احفظ.
 4. اختر الدالة `setup` من شريط الأدوات واضغط **Run**.
 5. وافق على الصلاحيات. قد تظهر رسالة "Google hasn't verified this app" لأن الكود خاص بك: اختر **Advanced** ثم **Go to project**.
-6. ارجع إلى الملف وتأكد من ظهور ورقة `Leads` وفيها 11 عموداً.
+6. ارجع إلى الملف وتأكد من ظهور ورقة `Leads` وفيها 12 عموداً.
 7. اضغط **Deploy ← New deployment**، واختر النوع **Web app**:
    - **Execute as:** Me
    - **Who has access:** Anyone
@@ -35,9 +35,9 @@
 
 ### الأعمدة
 
-`Timestamp` · `First Name` · `Last Name` · `Country Code` · `Phone` · `Full Phone` · `Email` · `Investment Range` · `Lead Source` · `Page URL` · `Submission ID`
+`Timestamp` · `First Name` · `Last Name` · `Country Code` · `Phone` · `Full Phone` · `Email` · `Investment Range` · `Lead Source` · `Page URL` · `Submission ID` · `AI Trading Interest`
 
-- لا تغيّر ترتيب الأعمدة. تقدر تضيف أعمدتك بعد العمود الحادي عشر.
+- لا تغيّر ترتيب الأعمدة. تقدر تضيف أعمدتك بعد العمود الثاني عشر.
 - الخادم يرفض أي طلب بدون موافقة على التواصل، فكل صف محفوظ يعني أن صاحبه وافق.
 - التوقيت مضبوط على دبي (UTC+4)، والكويت وقطر متأخرتان ساعة.
 
@@ -77,6 +77,7 @@ CONTACT_EMAIL: "you@example.com",
 | Full Phone | Phone / WhatsApp |
 | Email | Email، ومفتاح منع التكرار |
 | Investment Range | حقل مخصص، قائمة من 3 خيارات |
+| AI Trading Interest | حقل مخصص، قائمة من خيارين |
 | Lead Source | Lead source |
 | Page URL | حقل مخصص، رابط |
 | Submission ID | External ID |
@@ -108,7 +109,7 @@ CONTACT_EMAIL: "you@example.com",
 - [x] رسائل الخطأ لكل الحقول، ورفض الهاتف والبريد غير الصحيحين
 - [x] ثلاث ضغطات متتالية تعطي طلباً واحداً وصفاً واحداً
 - [x] انقطاع الشبكة: تظهر رسالة، وتبقى البيانات، وإعادة المحاولة لا تكرر الصف
-- [x] الأعمدة الـ 11 وترتيبها، ورفض البيانات الناقصة والرسائل الآلية والمعادلات
+- [x] الأعمدة الـ 12 وترتيبها، ورفض البيانات الناقصة والرسائل الآلية والمعادلات
 
 لإعادة اختبارات الكود الخلفي: `node --test tests/backend.test.js`
 
@@ -125,7 +126,7 @@ CONTACT_EMAIL: "you@example.com",
 
 ## 7. صورة الـ Hero
 
-الصورة الحالية هي الصورة التي زودتنا بها، والتعديل الوحيد عليها هو كتابة `TradeGPT` على صدر الروبوت بدل `AI TRAINING`.
+الصورة الحالية هي الصورة التي زودتنا بها، مع كتابة `TradeGPT` على صدر الروبوت بدل `AI TRAINING`، وإزالة لوحة `AI TRADING` والعلم من الزاوية.
 
 لاستبدالها احفظ صورة 16:9 بنفس الأسماء الثلاثة في `assets/img/`: `hero.jpg` و `hero-2560.webp` (2560×1440) و `hero-1280.webp` (1280×720). وفي المجلد نفسه نسخة بديلة ثلاثية الأبعاد بأسماء `hero-robot`، ومجسم الشخصية فيها مبني على MakeHuman/MPFB برخصة CC0.
 
