@@ -61,6 +61,7 @@ input:not([type=radio]):not([type=checkbox]):focus,select:focus{border-color:var
 .phone{display:grid;grid-template-columns:178px 1fr;gap:8px}
 .phone select{padding:0 10px}
 .ranges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ranges.two{grid-template-columns:repeat(2,1fr)}
 .ranges label{position:relative;cursor:pointer}
 .ranges input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .ranges span{display:flex;align-items:center;justify-content:center;height:54px;border:1.5px solid var(--line);border-radius:10px;font-weight:600;font-size:1rem;color:var(--navy2);white-space:nowrap}
@@ -106,7 +107,7 @@ details p{max-width:68ch}
 }
 @media (max-width:520px){
   .row{grid-template-columns:1fr}
-  .ranges{grid-template-columns:1fr}
+  .ranges:not(.two){grid-template-columns:1fr}
   .phone{grid-template-columns:158px 1fr}
   .phone select{font-size:1rem;padding:0 6px}
   .btn{padding-inline:14px}
