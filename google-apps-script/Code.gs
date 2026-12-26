@@ -9,7 +9,7 @@ var SHEET_NAME = 'Leads';
 var TIMEZONE = 'Asia/Dubai';
 var HEADERS = [
   'Timestamp', 'First Name', 'Last Name', 'Country Code', 'Phone', 'Full Phone',
-  'Email', 'Investment Range', 'Lead Source', 'Page URL', 'Submission ID'
+  'Email', 'Investment Range', 'Lead Source', 'Page URL', 'Submission ID', 'AI Trading Interest'
 ];
 var COL = { FULL_PHONE: 6, EMAIL: 7, SUBMISSION_ID: 11 };
 
@@ -17,6 +17,11 @@ var RANGES = {
   '250-1000': '$250 – $1,000',
   '1000-5000': '$1,000 – $5,000',
   '5000-10000': '$5,000 – $10,000'
+};
+
+var INTERESTS = {
+  'yes': 'نعم، مهتم',
+  'learn': 'أبغى أعرف أكثر'
 };
 
 // يجب أن تطابق القواعد نفسها في js/main.js
@@ -43,7 +48,7 @@ function setup() {
   }
   props.setProperty('SPREADSHEET_ID', ss.getId());
   ss.setSpreadsheetTimeZone(TIMEZONE);
-  getSheet_();
+  writeHeaders_(getSheet_());   // يضيف أي عمود جديد عند تحديث الكود
   Logger.log('جاهز. رابط الملف: ' + ss.getUrl());
 }
 
@@ -85,6 +90,7 @@ function validate_(d) {
     countryCode: text_(d.countryCode, 5),
     phone: text_(d.phone, 15),
     email: text_(d.email, 121).toLowerCase(),
+    interest: text_(d.aiInterest, 10),
     range: text_(d.investmentRange, 20),
     leadSource: text_(d.leadSource, 260) || 'TradeGPT Landing Page',
     pageUrl: text_(d.pageUrl, 500),
@@ -95,6 +101,7 @@ function validate_(d) {
   if (!PHONE_RULES.hasOwnProperty(lead.countryCode)) return { field: 'phone' };
   if (!PHONE_RULES[lead.countryCode].test(lead.phone)) return { field: 'phone' };
   if (lead.email.length > 120 || lead.email.indexOf('..') >= 0 || !EMAIL_RE.test(lead.email)) return { field: 'email' };
+  if (!INTERESTS.hasOwnProperty(lead.interest)) return { field: 'aiInterest' };
   if (!RANGES.hasOwnProperty(lead.range)) return { field: 'investmentRange' };
   if (d.consent !== true) return { field: 'consent' };
   if (!UUID_RE.test(lead.submissionId)) return { field: 'submissionId' };
@@ -124,7 +131,7 @@ function save_(lead) {
 
     var row = [
       new Date(), safe_(lead.firstName), safe_(lead.lastName), lead.countryCode, lead.phone, lead.fullPhone,
-      safe_(lead.email), RANGES[lead.range], safe_(lead.leadSource), safe_(lead.pageUrl), lead.submissionId
+      safe_(lead.email), RANGES[lead.range], safe_(lead.leadSource), safe_(lead.pageUrl), lead.submissionId, INTERESTS[lead.interest]
     ];
     var target = last + 1;
     if (target > sheet.getMaxRows()) sheet.insertRowsAfter(sheet.getMaxRows(), 200);
@@ -145,12 +152,14 @@ function getSheet_() {
   var ss = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
   if (!ss) throw new Error('Run setup() first');
   var sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
-  if (sheet.getLastRow() === 0) {
-    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS])
-      .setFontWeight('bold').setBackground('#0B1424').setFontColor('#FFFFFF');
-    sheet.setFrozenRows(1);
-  }
+  if (sheet.getLastRow() === 0) writeHeaders_(sheet);
   return sheet;
+}
+
+function writeHeaders_(sheet) {
+  sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS])
+    .setFontWeight('bold').setBackground('#0B1424').setFontColor('#FFFFFF');
+  sheet.setFrozenRows(1);
 }
 
 /** يُستدعى داخل القفل فقط. */
