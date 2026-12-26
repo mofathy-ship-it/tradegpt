@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TradeGPT | الذكاء الاصطناعي لمتابعة الأسواق الخليجية والعالمية</title>
+  <meta name="description" content="تعرّف على كيف يمكن للذكاء الاصطناعي مساعدتك في تحليل الأسواق ومتابعة تحركات الأسهم. سجّل الآن واكتشف TradeGPT.">
+  <meta name="theme-color" content="#0B1424">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AE">
+  <meta property="og:title" content="سجّل الآن واكتشف TradeGPT">
+  <meta property="og:description" content="الذكاء الاصطناعي لمتابعة الأسواق الخليجية والعالمية.">
+  <meta property="og:image" content="https://mofathy-ship-it.github.io/tradegpt/assets/social/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/alexandria-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#register">انتقل إلى نموذج التسجيل</a>
+
+  <header class="hero">
+    <picture class="hero-art">
+      <source type="image/webp" srcset="assets/img/hero-1280.webp 1280w, assets/img/hero-2560.webp 2560w" sizes="(max-width: 900px) 135vw, 67vw">
+      <img src="assets/img/hero.jpg" width="2560" height="1440" fetchpriority="high"
+           alt="رجل خليجي مبتسم بالثوب والغترة والعقال يتابع شاشات الأسواق في مكتب، وبجانبه روبوت صغير مكتوب على صدره TradeGPT">
+    </picture>
+    <div class="brand" dir="ltr"><img src="assets/img/logo-mark.svg" alt="" width="36" height="36"><span>TradeGPT</span></div>
+    <div class="hero-copy">
+      <h1><span>هل أنت مستثمر أو متداول؟</span> <span>سواء عندك خبرة أو لسه في بداية الطريق!</span></h1>
+      <p>مع <bdi>TradeGPT</bdi>، تعرّف على كيف يمكن للذكاء الاصطناعي مساعدتك في تحليل الأسواق ومتابعة تحركات الأسهم والتداول والاستثمار في الأسواق الخليجية والعالمية.</p>
+      <a class="btn" href="#register"><span>سجّل الآن واكتشف <bdi>TradeGPT</bdi></span></a>
+    </div>
+  </header>
+
+  <main class="join" id="register" tabindex="-1">
+    <section class="why" aria-labelledby="why-title">
+      <h2 id="why-title">اكتشف مع <bdi>TradeGPT</bdi></h2>
+      <ul>
+        <li>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6h24a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H19l-8 6v-6H8a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/><path d="M13 21v-5M20 23V12M27 19v-6"/></svg>
+          <span>تحليل الأسواق باستخدام الذكاء الاصطناعي.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 34h30M5 26l8-9 7 5 13-14"/><circle cx="33" cy="8" r="2.500"/></svg>
+          <span>متابعة البيانات والمؤشرات المالية.</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M5 20h30M20 5c5 4.500 7 9.500 7 15s-2 10.500-7 15c-5-4.500-7-9.500-7-15s2-10.500 7-15z"/></svg>
+          <span>التعرف على الأسواق الخليجية والعالمية.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="panel" aria-labelledby="form-title">
+      <form id="lead-form" novalidate>
+        <h2 id="form-title">سجّل بياناتك</h2>
+        <p class="lead">عبّئ النموذج، وفريق <bdi>TradeGPT</bdi> بيتواصل معك.</p>
+
+        <div class="row">
+          <div class="field">
+            <label for="firstName">الاسم الأول</label>
+            <input id="firstName" name="firstName" type="text" autocomplete="given-name" maxlength="50" required aria-describedby="firstName-err">
+            <p class="err" id="firstName-err"></p>
+          </div>
+          <div class="field">
+            <label for="lastName">اسم العائلة</label>
+            <input id="lastName" name="lastName" type="text" autocomplete="family-name" maxlength="50" required aria-describedby="lastName-err">
+            <p class="err" id="lastName-err"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="phone">رقم الهاتف</label>
+          <div class="phone" dir="ltr">
+            <select id="countryCode" name="countryCode" aria-label="رمز الدولة">
+              <option value="+971">🇦🇪 UAE +971</option>
+              <option value="+965">🇰🇼 Kuwait +965</option>
+              <option value="+974">🇶🇦 Qatar +974</option>
+            </select>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="24" placeholder="50 123 4567" required aria-describedby="phone-err">
+          </div>
+          <p class="err" id="phone-err"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">البريد الإلكتروني</label>
+          <input id="email" name="email" type="email" dir="ltr" autocomplete="email" inputmode="email" maxlength="120" placeholder="name@example.com" required aria-describedby="email-err">
+          <p class="err" id="email-err"></p>
+        </div>
+
+        <fieldset class="field" id="range-group" aria-describedby="investmentRange-err">
+          <legend>المبلغ المتوقع للاستثمار</legend>
+          <div class="ranges">
+            <label><input type="radio" name="investmentRange" value="250-1000" required><span dir="ltr">$250 – $1,000</span></label>
+            <label><input type="radio" name="investmentRange" value="1000-5000"><span dir="ltr">$1,000 – $5,000</span></label>
+            <label><input type="radio" name="investmentRange" value="5000-10000"><span dir="ltr">$5,000 – $10,000</span></label>
+          </div>
+          <p class="err" id="investmentRange-err"></p>
+        </fieldset>
+
+        <!-- حقل مخفي لاصطياد الرسائل الآلية -->
+        <div class="hp" aria-hidden="true"><label>اترك هذا الحقل فارغاً <input type="text" name="contact_note" tabindex="-1" autocomplete="off"></label></div>
+
+        <div class="field">
+          <label class="consent"><input type="checkbox" id="consent" name="consent" required aria-describedby="consent-err"><span>أوافق على حفظ بياناتي وتواصل فريق <bdi>TradeGPT</bdi> معي عبر الهاتف أو واتساب أو البريد الإلكتروني.</span></label>
+          <p class="err" id="consent-err"></p>
+        </div>
+
+        <button class="btn" type="submit" id="submit"><span class="btn-label">سجّل الآن واكتشف <bdi>TradeGPT</bdi></span></button>
+        <div class="status" id="status" role="alert" tabindex="-1" hidden></div>
+        <p class="risk"><strong>تنبيه المخاطر:</strong> التداول والاستثمار فيهما مخاطر، وقد تخسر جزءاً من رأس مالك أو كله. المحتوى للتعريف فقط وليس نصيحة استثمارية.</p>
+      </form>
+
+      <div class="done" id="done" tabindex="-1" hidden>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M19 33l9 9 17-19"/></svg>
+        <h2 id="done-title"></h2>
+        <p id="done-text"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <details>
+      <summary>كيف نستخدم بياناتك؟</summary>
+      <p>نحفظ الاسم ورقم الهاتف والبريد الإلكتروني ونطاق الاستثمار اللي تدخله، مع مصدر الزيارة ورابط الصفحة، عشان نتواصل معك بخصوص <bdi>TradeGPT</bdi>. تنحفظ البيانات في Google Sheets وقد تنتقل إلى نظام إدارة العملاء عندنا.<span id="privacy-contact" hidden> لتعديل بياناتك أو حذفها أو سحب موافقتك، راسلنا على <a id="contact-link" dir="ltr"></a>.</span></p>
+    </details>
+    <p dir="ltr">© <span id="year">2026</span> TradeGPT</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
