@@ -8,10 +8,10 @@
 var SHEET_NAME = 'Leads';
 var TIMEZONE = 'Asia/Dubai';
 var HEADERS = [
-  'Timestamp', 'First Name', 'Last Name', 'Country Code', 'Phone', 'Full Phone',
+  'Timestamp', 'First Name', 'Last Name', 'Phone',
   'Email', 'Investment Range', 'Lead Source', 'Page URL', 'Submission ID', 'AI Trading Interest'
 ];
-var COL = { FULL_PHONE: 6, EMAIL: 7, SUBMISSION_ID: 11 };
+var COL = { FULL_PHONE: 4, EMAIL: 5, SUBMISSION_ID: 9 };
 
 var RANGES = {
   '250-1000': '$250 – $1,000',
@@ -48,7 +48,9 @@ function setup() {
   }
   props.setProperty('SPREADSHEET_ID', ss.getId());
   ss.setSpreadsheetTimeZone(TIMEZONE);
-  writeHeaders_(getSheet_());   // يضيف أي عمود جديد عند تحديث الكود
+  var sheet = getSheet_();
+  mergePhoneColumns_(sheet);
+  writeHeaders_(sheet);   // يضيف أي عمود جديد عند تحديث الكود
   Logger.log('جاهز. رابط الملف: ' + ss.getUrl());
 }
 
@@ -130,7 +132,7 @@ function save_(lead) {
     if (overLimit_()) return { ok: false, code: 'RATE_LIMIT' };
 
     var row = [
-      new Date(), safe_(lead.firstName), safe_(lead.lastName), lead.countryCode, lead.phone, lead.fullPhone,
+      new Date(), safe_(lead.firstName), safe_(lead.lastName), lead.fullPhone,
       safe_(lead.email), RANGES[lead.range], safe_(lead.leadSource), safe_(lead.pageUrl), lead.submissionId, INTERESTS[lead.interest]
     ];
     var target = last + 1;
@@ -154,6 +156,12 @@ function getSheet_() {
   var sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
   if (sheet.getLastRow() === 0) writeHeaders_(sheet);
   return sheet;
+}
+
+/** ينقل الملف القديم إلى خانة هاتف واحدة: يحذف Country Code و Phone ويبقي الرقم الكامل. */
+function mergePhoneColumns_(sheet) {
+  var h = sheet.getRange(1, 4, 1, 3).getDisplayValues()[0];
+  if (h[0] === 'Country Code' && h[1] === 'Phone' && h[2] === 'Full Phone') sheet.deleteColumns(4, 2);
 }
 
 function writeHeaders_(sheet) {
