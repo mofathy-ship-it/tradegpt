@@ -7,13 +7,21 @@ const fresh = () => { const g = load(); g.ctx.setup(); return g; };
 test('setup creates the exact headers once', () => {
   const g = fresh(); g.ctx.setup();
   assert.equal(g.rows.length, 1);
-  assert.deepEqual([...g.rows[0]], ['Timestamp', 'First Name', 'Last Name', 'Country Code', 'Phone', 'Full Phone', 'Email', 'Investment Range', 'Lead Source', 'Page URL', 'Submission ID', 'AI Trading Interest']);
+  assert.deepEqual([...g.rows[0]], ['Timestamp', 'First Name', 'Last Name', 'Phone', 'Email', 'Investment Range', 'Lead Source', 'Page URL', 'Submission ID', 'AI Trading Interest']);
 });
 test('valid lead is saved in the right columns as text', () => {
   const g = fresh(), l = lead(); assert.equal(g.post(l).ok, true);
   const r = g.rows[1];
-  assert.equal(r.length, 12); assert.deepEqual([...r.slice(1)], ['سالم', 'Al-Kuwari', '+974', '33123456', '+97433123456', 'salem@example.com', '$1,000 – $5,000', 'TradeGPT Landing Page', 'https://x.github.io/tradegpt/', l.submissionId, 'نعم، مهتم']);
-  assert.equal(g.formats['2:6'], '@');
+  assert.equal(r.length, 10); assert.deepEqual([...r.slice(1)], ['سالم', 'Al-Kuwari', '+97433123456', 'salem@example.com', '$1,000 – $5,000', 'TradeGPT Landing Page', 'https://x.github.io/tradegpt/', l.submissionId, 'نعم، مهتم']);
+  assert.equal(g.formats['2:4'], '@');
+});
+test('old sheet with separate code and phone is merged without losing data', () => {
+  const g = load(); g.ctx.setup();
+  g.rows[0] = ['Timestamp', 'First Name', 'Last Name', 'Country Code', 'Phone', 'Full Phone', 'Email', 'Investment Range', 'Lead Source', 'Page URL', 'Submission ID', 'AI Trading Interest'];
+  g.rows[1] = ['t', 'a', 'b', '+971', '500000001', '+971500000001', 'e@x.com', 'r', 's', 'u', 'id', 'i'];
+  g.ctx.setup(); g.ctx.setup();
+  assert.deepEqual([...g.rows[0]], [...g.ctx.HEADERS]);
+  assert.deepEqual([...g.rows[1]], ['t', 'a', 'b', '+971500000001', 'e@x.com', 'r', 's', 'u', 'id', 'i']);
 });
 test('all three countries accept valid mobiles', () => {
   const g = fresh();
@@ -42,7 +50,7 @@ test('spam and malformed bodies are refused', () => {
 });
 test('formula injection in free text is neutralised', () => {
   const g = fresh(); g.post(lead({ leadSource: '=IMPORTXML("http://x")', pageUrl: 'javascript:alert(1)' }));
-  assert.equal(g.rows[1][8][0], "'"); assert.equal(g.rows[1][9], '');
+  assert.equal(g.rows[1][6][0], "'"); assert.equal(g.rows[1][7], '');
 });
 test('rate limit stops a flood', () => {
   const g = fresh(); let limited = 0;

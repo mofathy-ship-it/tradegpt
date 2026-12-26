@@ -10,7 +10,7 @@ module.exports = function load() {
     setFontWeight() { return this; }, setBackground() { return this; }, setFontColor() { return this; }
   });
   let made = false;
-  const sheet = { getLastRow: () => rows.length, getMaxRows: () => 1000, insertRowsAfter() {}, getRange: range, setFrozenRows() {} };
+  const sheet = { getLastRow: () => rows.length, getMaxRows: () => 1000, insertRowsAfter() {}, getRange: range, setFrozenRows() {}, deleteColumns: (c, n) => rows.forEach(r => r.splice(c - 1, n)) };
   const ss = { getId: () => 'ID', getUrl: () => 'url', setSpreadsheetTimeZone() {}, getSheetByName: () => made ? sheet : null, insertSheet: () => (made = true, sheet) };
   const ctx = {
     console: { error() {}, log() {} }, Logger: { log() {} },
