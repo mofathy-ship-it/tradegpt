@@ -192,10 +192,4 @@
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
-  if (cfg.CONTACT_EMAIL) {
-    var a = document.getElementById("contact-link");
-    a.href = "mailto:" + cfg.CONTACT_EMAIL;
-    a.textContent = cfg.CONTACT_EMAIL;
-    document.getElementById("privacy-contact").hidden = false;
-  }
 })();
